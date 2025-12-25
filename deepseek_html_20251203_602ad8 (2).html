@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS - Skills for Tomorrow</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Montserrat:wght@300;400;600&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #0a0e17;
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .nexus-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12vw;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            line-height: 1;
+            text-align: center;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #00d4ff, #0088ff, #7a00ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+            position: relative;
+            animation: pulse 4s infinite alternate;
+        }
+        
+        .subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5vw;
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            text-align: center;
+            margin-bottom: 60px;
+            color: #a0c8ff;
+            position: relative;
+        }
+        
+        .subtitle::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+        }
+        
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            width: 80%;
+            margin-top: 40px;
+        }
+        
+        .tech-item {
+            background: rgba(16, 30, 60, 0.5);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.2vw;
+            font-weight: 600;
+            color: #7ad0ff;
+            border: 1px solid rgba(0, 132, 255, 0.2);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+        
+        .tech-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 100, 255, 0.2);
+            border-color: #00d4ff;
+        }
+        
+        /* Animated background elements */
+        .bg-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .floating-element {
+            position: absolute;
+            background: rgba(0, 212, 255, 0.05);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+        
+        .floating-element:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            left: 5%;
+            animation-duration: 25s;
+        }
+        
+        .floating-element:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            top: 60%;
+            right: 10%;
+            animation-duration: 20s;
+            animation-direction: reverse;
+        }
+        
+        .floating-element:nth-child(3) {
+            width: 150px;
+            height: 150px;
+            bottom: 20%;
+            left: 15%;
+            animation-duration: 30s;
+        }
+        
+        /* Connection lines */
+        .connection-line {
+            position: absolute;
+            background: rgba(0, 212, 255, 0.1);
+            z-index: 2;
+        }
+        
+        .line-1 {
+            width: 100px;
+            height: 2px;
+            top: 40%;
+            left: 20%;
+            transform: rotate(45deg);
+        }
+        
+        .line-2 {
+            width: 150px;
+            height: 2px;
+            bottom: 30%;
+            right: 25%;
+            transform: rotate(-30deg);
+        }
+        
+        /* Animations */
+        @keyframes pulse {
+            0% {
+                text-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+            }
+            100% {
+                text-shadow: 0 0 50px rgba(0, 212, 255, 0.6), 0 0 70px rgba(122, 0, 255, 0.4);
+            }
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            100% {
+                transform: translate(100px, 100px) rotate(360deg);
+            }
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 1024px) {
+            .nexus-text {
+                font-size: 15vw;
+            }
+            
+            .subtitle {
+                font-size: 5vw;
+                letter-spacing: 0.2em;
+            }
+            
+            .tech-grid {
+                grid-template-columns: repeat(3, 1fr);
+                width: 90%;
+            }
+            
+            .tech-item {
+                font-size: 2vw;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nexus-text {
+                font-size: 18vw;
+            }
+            
+            .subtitle {
+                font-size: 6vw;
+                letter-spacing: 0.1em;
+            }
+            
+            .tech-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .tech-item {
+                font-size: 3vw;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tech-item {
+                font-size: 4vw;
+            }
+        }
+        
+        .footer-note {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+            font-size: 0.9rem;
+            color: rgba(160, 200, 255, 0.6);
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-elements">
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="connection-line line-1"></div>
+        <div class="connection-line line-2"></div>
+    </div>
+    
+    <div class="container">
+        <h1 class="nexus-text">NEXUS</h1>
+        <h2 class="subtitle">SKILLS FOR TOMORROW</h2>
+        
+        <div class="tech-grid">
+            <div class="tech-item">AI & Machine Learning</div>
+            <div class="tech-item">Data Science</div>
+            <div class="tech-item">Cybersecurity</div>
+            <div class="tech-item">Blockchain</div>
+            <div class="tech-item">Quantum Computing</div>
+            <div class="tech-item">Cloud Architecture</div>
+            <div class="tech-item">IoT Development</div>
+            <div class="tech-item">AR/VR Design</div>
+            <div class="tech-item">Robotics</div>
+            <div class="tech-item">Biotechnology</div>
+        </div>
+    </div>
+    
+    <div class="footer-note">Representation of the "NEXUS - Skills for Tomorrow" graphic</div>
+
+    <script>
+        // Add interactive effects to the tech items
+        document.querySelectorAll('.tech-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                const colors = ['#00d4ff', '#0088ff', '#7a00ff', '#ff0088', '#00ff88'];
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                this.style.color = randomColor;
+                this.style.borderColor = randomColor;
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.color = '#7ad0ff';
+                this.style.borderColor = 'rgba(0, 132, 255, 0.2)';
+            });
+        });
+        
+        // Add floating animation to connection lines
+        const lines = document.querySelectorAll('.connection-line');
+        lines.forEach((line, index) => {
+            let angle = 0;
+            setInterval(() => {
+                angle += 0.5;
+                const wave = Math.sin(angle * Math.PI / 180) * 0.2;
+                line.style.opacity = 0.5 + wave;
+            }, 50);
+        });
+    </script>
+</body>
+</html>
